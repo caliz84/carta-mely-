@@ -1,0 +1,1061 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    
+    <title>Melyy!! ✨</title>
+    <meta property="og:title" content="Para Melyy ✨">
+    <meta property="og:description" content="Haz clic para comenzar la partida. 🚀">
+    <meta property="og:image" content="https://cdn-icons-png.flaticon.com/512/2928/2928883.png">
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🎮</text></svg>">
+    
+    <link href="https://fonts.googleapis.com/css2?family=VT323&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Varela+Round&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&display=swap" rel="stylesheet">
+
+    <style>
+        /* --- 1. CURSORES SVG --- */
+        :root {
+            --cursor-normal: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 32 32"><path fill="%23FFFFFF" stroke="%23000000" stroke-width="2" d="M2,2 L2,24 L8,18 L16,28 L20,24 L12,14 L20,14 Z"/></svg>') 2 2, auto;
+            --cursor-hover: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 32 32"><path fill="%23FFFFFF" stroke="%23000000" stroke-width="2" d="M10,2 C8,2 6,4 6,6 L6,16 C6,16 2,14 2,18 C2,24 8,28 12,28 C18,28 24,24 24,18 L24,10 C24,8 22,6 20,6 C19,6 18,6.5 17,7 L17,6 C17,4 15,2 13,2 C12,2 11,2.5 10,3 L10,2 Z"/></svg>') 10 2, pointer;
+            --ac-cream: #fff8e1;
+            --ac-brown: #795548;
+            --ac-green: #4CAF50;
+            --ac-blue: #2196F3;
+            --ac-yellow: #FFC107;
+        }
+
+        body {
+            margin: 0; height: 100vh;
+            display: flex; justify-content: center; align-items: center;
+            background: #000005; overflow: hidden;
+            font-family: 'VT323', monospace; 
+            perspective: 1000px;
+            cursor: var(--cursor-normal);
+            user-select: none; -webkit-tap-highlight-color: transparent;
+            transition: background 0.5s;
+            text-rendering: optimizeLegibility; /* Mejora renderizado de texto */
+        }
+        
+        #theme-btn {
+            position: fixed; top: 20px; right: 20px; font-size: 24px;
+            background: rgba(255, 255, 255, 0.2); border: none; border-radius: 50%;
+            width: 50px; height: 50px; cursor: pointer; z-index: 6000;
+            backdrop-filter: blur(5px); transition: transform 0.2s;
+            display: flex; justify-content: center; align-items: center;
+        }
+        #theme-btn:hover { transform: scale(1.1); background: rgba(255, 255, 255, 0.4); }
+
+        #theme-menu {
+            position: fixed; top: 80px; right: 20px; background: rgba(0, 0, 0, 0.9);
+            padding: 15px; border-radius: 15px; border: 1px solid rgba(255, 255, 255, 0.1);
+            z-index: 6000; display: flex; flex-direction: column; gap: 10px;
+            transition: opacity 0.3s, transform 0.3s;
+        }
+        #theme-menu.hidden { display: none; opacity: 0; pointer-events: none; }
+
+        .theme-option {
+            color: white; padding: 8px 15px; cursor: pointer; border-radius: 8px;
+            transition: background 0.2s; font-family: sans-serif; border-left: 3px solid transparent;
+        }
+        .theme-option:hover { background: rgba(255, 255, 255, 0.2); border-left: 3px solid #00d2ff; }
+
+        body.themed #galaxy-bg, body.themed #star-container, body.themed .shooting-star, body.themed .secret-star-container { 
+            display: none !important; 
+        }
+
+        body.animal-crossing {
+            background-color: #78e08f;
+            background-image: linear-gradient(45deg, #38ada9 25%, transparent 25%, transparent 75%, #38ada9 75%, #38ada9), linear-gradient(45deg, #38ada9 25%, transparent 25%, transparent 75%, #38ada9 75%, #38ada9);
+            background-position: 0 0, 20px 20px; background-size: 40px 40px; font-family: 'Varela Round', sans-serif !important;
+        }
+        body.mario {
+            background-color: #60a3bc;
+            background-image: radial-gradient(circle at 50% 50%, rgba(255,255,255,0.8) 10%, transparent 10%);
+            background-size: 50px 50px; font-family: 'VT323', monospace;
+        }
+        body.toad {
+            background-color: #eb2f06;
+            background-image: radial-gradient(#ffffff 15%, transparent 16%), radial-gradient(#ffffff 15%, transparent 16%);
+            background-position: 0 0, 30px 30px; background-size: 60px 60px; font-family: 'Varela Round', sans-serif !important;
+        }
+        body.harry-potter {
+            background-color: #2c0836;
+            background-image: radial-gradient(white, rgba(255,255,255,.2) 2px, transparent 3px), radial-gradient(white, rgba(255,255,255,.15) 1px, transparent 2px), radial-gradient(white, rgba(255,255,255,.1) 2px, transparent 3px);
+            background-size: 550px 550px, 350px 350px, 250px 250px; background-position: 0 0, 40px 60px, 130px 270px; font-family: 'Cinzel', serif !important; color: #d4af37;
+        }
+
+        body.shake { animation: shake 0.5s cubic-bezier(.36,.07,.19,.97) both infinite; }
+        @keyframes shake { 10%, 90% { transform: translate3d(-1px, 0, 0); } 20%, 80% { transform: translate3d(2px, 0, 0); } 30%, 50%, 70% { transform: translate3d(-4px, 0, 0); } 40%, 60% { transform: translate3d(4px, 0, 0); } }
+
+        #loader { position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: #000; z-index: 9999; display: flex; flex-direction: column; justify-content: center; align-items: center; transition: opacity 1s ease-out; }
+        .spinner { width: 50px; height: 50px; border: 5px solid #333; border-top: 5px solid #00d2ff; border-radius: 50%; animation: spin 1s linear infinite; margin-bottom: 20px; }
+        @keyframes spin { 0% { transform: rotate(0deg); } 100% { transform: rotate(360deg); } }
+        .loading-text { color: white; font-family: 'Courier New', monospace; margin-bottom: 10px; animation: blink 1s infinite; }
+        .progress-bar-container { width: 200px; height: 5px; background: #333; border-radius: 5px; overflow: hidden; }
+        .progress-bar { width: 0%; height: 100%; background: #00d2ff; transition: width 0.2s; }
+
+        .music-notification { position: fixed; top: 20px; left: -300px; background: rgba(0, 0, 0, 0.8); border-left: 4px solid #00d2ff; padding: 10px 20px; border-radius: 0 20px 20px 0; color: white; font-family: 'Segoe UI', sans-serif; display: flex; align-items: center; gap: 10px; box-shadow: 0 5px 15px rgba(0,0,0,0.5); transition: left 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275); z-index: 6000; }
+        .music-notification.show { left: 0; }
+        .music-icon-anim { animation: pulseMusic 1s infinite; }
+        @keyframes pulseMusic { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.2); } }
+
+        .music-btn { position: fixed; top: 20px; right: 80px; width: 40px; height: 40px; background: rgba(255, 255, 255, 0.1); border: 1px solid rgba(255, 255, 255, 0.3); border-radius: 50%; display: flex; justify-content: center; align-items: center; color: white; font-size: 20px; cursor: var(--cursor-hover); z-index: 6000; transition: all 0.3s; }
+        .music-btn:hover { background: rgba(255, 255, 255, 0.3); transform: scale(1.1); }
+        .music-btn.playing { border-color: #00d2ff; color: #00d2ff; box-shadow: 0 0 10px #00d2ff; }
+
+        .welcome-modal { position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0, 0, 0, 0.4); backdrop-filter: blur(2px); display: flex; justify-content: center; align-items: center; z-index: 5000; opacity: 0; pointer-events: none; transition: opacity 1s; }
+        .welcome-modal.visible { opacity: 1; pointer-events: auto; }
+        .welcome-content { background: rgba(10, 10, 20, 0.9); border: 1px solid rgba(100, 200, 255, 0.3); box-shadow: 0 0 30px rgba(0, 150, 255, 0.15); padding: 30px; border-radius: 15px; text-align: center; max-width: 85%; width: 500px; color: #eee; transform: translateY(20px); transition: transform 0.5s; }
+        .welcome-modal.visible .welcome-content { transform: translateY(0); }
+        .welcome-title { font-size: 1.4rem; color: #00d2ff; margin-bottom: 15px; font-weight: bold; text-transform: uppercase; letter-spacing: 2px; }
+        .welcome-text { font-size: 0.9rem; line-height: 1.6; margin-bottom: 20px; text-align: left; color: #ccc; }
+        .hint-box { background: rgba(0, 210, 255, 0.1); padding: 10px; border-radius: 8px; font-size: 0.8rem; border-left: 3px solid #00d2ff; margin-bottom: 20px; text-align: left; }
+        .start-btn { background: linear-gradient(45deg, #00d2ff, #007bff); color: white; border: none; padding: 12px 30px; border-radius: 50px; font-size: 1rem; cursor: pointer; font-weight: bold; box-shadow: 0 0 15px rgba(0, 210, 255, 0.4); transition: transform 0.2s; }
+        .start-btn:hover { transform: scale(1.05); }
+
+        #galaxy-click-overlay { position: fixed; top: 0; left: 0; width: 100%; height: 100%; z-index: 8; display: none; cursor: pointer; }
+
+        .galaxy-container { position: fixed; top: 50%; left: 50%; width: 800px; height: 800px; z-index: 0; pointer-events: none; }
+        .galaxy-rotator { width: 100%; height: 100%; animation: rotateGalaxy 120s linear infinite; }
+        .galaxy-core { position: absolute; top: 50%; left: 50%; width: 150px; height: 150px; transform: translate(-50%, -50%); background: radial-gradient(circle, #fff 0%, #ffeaa7 40%, transparent 70%); border-radius: 50%; box-shadow: 0 0 60px 20px rgba(255, 255, 255, 0.8); z-index: 2; }
+        .galaxy-arms { position: absolute; top: 0; left: 0; width: 100%; height: 100%; border-radius: 50%; background: conic-gradient(from 0deg, transparent 0deg, rgba(0, 100, 255, 0.3) 20deg, rgba(100, 200, 255, 0.6) 45deg, #fff 50deg, transparent 60deg, transparent 140deg, rgba(0, 100, 255, 0.3) 200deg, rgba(100, 200, 255, 0.6) 225deg, #fff 230deg, transparent 240deg); filter: blur(30px); mix-blend-mode: screen; opacity: 0.9; }
+        .galaxy-arms-2 { position: absolute; top: 10%; left: 10%; width: 80%; height: 80%; border-radius: 50%; background: conic-gradient(from 100deg, transparent 0deg, rgba(150, 50, 255, 0.4) 40deg, transparent 90deg, rgba(150, 50, 255, 0.4) 220deg, transparent 270deg); filter: blur(40px); mix-blend-mode: lighten; }
+        @keyframes rotateGalaxy { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
+        .galaxy-container.warp .galaxy-rotator { animation: rotateGalaxy 2s linear infinite; }
+        .galaxy-container.warp { transform: translate(-50%, -50%) rotateX(60deg) scale(1.5) !important; }
+
+        .ac-planet {
+            position: absolute; top: 25%; left: 75%; width: 35px; height: 35px;
+            background: #ff5252; border-radius: 50%; box-shadow: 0 0 15px #ff5252;
+            z-index: 50; cursor: pointer; pointer-events: auto;
+            animation: planetPulse 2s infinite ease-in-out; display: none; border: 2px solid white;
+        }
+        .ac-planet.unlocked { display: block; animation: appear 1s ease forwards, planetPulse 2s infinite; }
+        @keyframes appear { from { transform: scale(0); } to { transform: scale(1); } }
+        .ac-planet:hover { transform: scale(1.3); filter: brightness(1.2); }
+        .ac-planet:hover::after {
+            content: "¡Viajar a la Isla!"; position: absolute; bottom: 40px; left: 50%; transform: translateX(-50%);
+            background: white; color: black; padding: 5px; border-radius: 5px;
+            white-space: nowrap; font-family: sans-serif; font-size: 12px; pointer-events: none;
+        }
+        @keyframes planetPulse { 0%, 100% { box-shadow: 0 0 15px #ff5252; } 50% { box-shadow: 0 0 25px #ff1744; } }
+
+        #star-container { position: fixed; top: 0; left: 0; width: 100%; height: 100%; z-index: 1; pointer-events: none; }
+        .star { position: absolute; background-color: white; border-radius: 50%; opacity: 0.8; animation: twinkle var(--duration) infinite ease-in-out; transition: all 1s ease; }
+        @keyframes twinkle { 0%, 100% { opacity: 0.3; transform: scale(1); } 50% { opacity: 1; transform: scale(1.2); } }
+        .star.warp { width: 200px !important; height: 2px !important; background: linear-gradient(90deg, #fff, transparent); border-radius: 0; opacity: 0.8; animation: warp-move 0.2s linear infinite !important; }
+        @keyframes warp-move { 0% { transform: translateX(0); opacity: 0; } 50% { opacity: 1; } 100% { transform: translateX(-100vw); opacity: 0; } }
+        .shooting-star { position: absolute; top: 0; left: 50%; width: 2px; height: 2px; background: #fff; border-radius: 50%; box-shadow: 0 0 20px rgba(255, 255, 255, 1); z-index: 2; animation: animate-star 6s linear infinite; pointer-events: none; }
+        .shooting-star::before { content: ''; position: absolute; top: 50%; transform: translateY(-50%); width: 200px; height: 1px; background: linear-gradient(90deg, #fff, transparent); }
+        @keyframes animate-star { 0% { transform: rotate(315deg) translateX(0); opacity: 0; } 10% { opacity: 1; } 90% { opacity: 1; } 100% { transform: rotate(315deg) translateX(-1500px); opacity: 0; } }
+
+        .secret-star-container { position: fixed; top: 0; left: 0; width: 100%; height: 100%; z-index: 9; pointer-events: none; }
+        .secret-star { position: absolute; width: 15px; height: 15px; background: radial-gradient(circle, #fff, transparent); border-radius: 50%; cursor: pointer; pointer-events: auto; animation: pulseStar 2s infinite ease-in-out; opacity: 0.7; transition: transform 0.2s; }
+        .secret-star:hover { transform: scale(1.5); opacity: 1; background: radial-gradient(circle, #ffd700, transparent); }
+        @keyframes pulseStar { 0%, 100% { transform: scale(1); opacity: 0.5; } 50% { transform: scale(1.2); opacity: 1; } }
+        .secret-star.glitch { background: radial-gradient(circle, #0f0, transparent); filter: hue-rotate(90deg); }
+        .star-tooltip { position: absolute; background: rgba(255, 255, 255, 0.9); color: #333; padding: 5px 10px; border-radius: 5px; font-size: 0.8rem; font-weight: bold; pointer-events: none; opacity: 0; transition: opacity 0.3s; transform: translate(-50%, -40px); white-space: nowrap; box-shadow: 0 0 10px rgba(255, 255, 255, 0.5); }
+        .star-tooltip.show { opacity: 1; }
+
+        .valentine-card { position: relative; width: 300px; height: 220px; z-index: 10; cursor: var(--cursor-hover); transform-style: preserve-3d; transition: transform 0.3s ease, filter 0.3s ease, opacity 0.5s ease; opacity: 0; pointer-events: none; }
+        .valentine-card.reveal { opacity: 1; pointer-events: auto; animation: fadeInCard 1s ease forwards; }
+        @keyframes fadeInCard { from{opacity:0; transform: translateY(20px);} to { opacity: 1; transform: translateY(0); } }
+        .valentine-card:not(.open) { animation: float-and-glow 3s ease-in-out infinite; }
+        @keyframes float-and-glow { 0%, 100% { transform: translateY(0); filter: drop-shadow(0 0 5px rgba(255, 255, 255, 0.2)); } 50% { transform: translateY(-12px); filter: drop-shadow(0 0 20px rgba(255, 255, 255, 0.6)); } }
+        .valentine-card.open { filter: drop-shadow(0 0 0 rgba(255,255,255,0)); }
+        .valentine-card.open .card { transform: translateY(-160px) scale(1.05); z-index: 5; }
+
+        .envelope { position: absolute; bottom: 0; width: 100%; height: 100%; background-color: #d63447; border-radius: 0 0 10px 10px; z-index: 3; box-shadow: 0 10px 30px rgba(0,0,0,0.5); transition: transform 0.3s ease; }
+        .envelope::after { content: ''; position: absolute; top: 0; width: 0; height: 0; border-left: 150px solid transparent; border-right: 150px solid transparent; border-top: 100px solid #f04354; transform-origin: top; z-index: 4; transition: transform 0.5s ease-in-out; }
+        .valentine-card.open .envelope::after { transform: rotateX(180deg); z-index: 0; }
+        
+        .card { position: absolute; bottom: 10px; left: 10px; width: 280px; height: 220px; background-color: #fff; border-radius: 5px; padding: 20px 15px; box-sizing: border-box; z-index: 2; text-align: center; display: flex; flex-direction: column; justify-content: flex-start; align-items: center; gap:10px; transition: transform 0.5s ease-in; transform: translateY(0) scale(1); }
+        .title { color: #d63447; font-size: 1.1rem; margin: 0; font-weight: bold; min-height: 1.2rem; }
+        .message { color: #333; font-size: 0.9rem; line-height: 1.4; margin: 0; min-height: 50px; overflow-y:auto; max-height:120px; width:100%; }
+        .heart-icon { color: #d63447; font-size: 18px; margin-top: auto; }
+        
+        .instruction { position: absolute; bottom: -45px; width: 100%; text-align: center; color: rgba(255,255,255,0.7); font-size: 0.8rem; font-weight: bold; letter-spacing: 1px; text-transform: uppercase; animation: blink 1.5s infinite; transition: opacity 0.5s; pointer-events: none; }
+        @keyframes blink { 0%, 100% { opacity: 1; } 50% { opacity: 0.3; } }
+        
+        .action-btn { display: none; margin-top: 5px; background-color: #ff4757; color: white; border: none; padding: 10px 15px; border-radius: 20px; font-size: 0.85rem; font-weight: bold; cursor: pointer; box-shadow: 0 4px 10px rgba(0,0,0,0.3); animation: popIn 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275); text-decoration: none;}
+        .action-btn:hover { background-color: #ff6b81; transform: scale(1.05); }
+        @keyframes popIn { from { transform: scale(0); opacity: 0; } to { transform: scale(1); opacity: 1; } }
+
+        .tulip-garden { position: fixed; bottom: 0; left: 0; width: 100vw; height: 200px; pointer-events: none; z-index: 50; }
+        .tulip { position: absolute; bottom: -80px; font-size: 6rem; transform-origin: bottom center; opacity: 0; animation: growTulip 1.5s cubic-bezier(0.175, 0.885, 0.32, 1.275) forwards; filter: drop-shadow(0 5px 10px rgba(0,0,0,0.5)); }
+        @keyframes growTulip { 0% { transform: translateY(80px) scale(0) rotate(var(--rot)); opacity: 0; } 100% { transform: translateY(0) scale(var(--scale)) rotate(var(--rot)); opacity: 1; } }
+        .tulip.red { filter: saturate(1.5) drop-shadow(0 5px 10px rgba(0,0,0,0.5)); }
+        .tulip.yellow { filter: hue-rotate(65deg) saturate(2) brightness(1.2) drop-shadow(0 5px 10px rgba(0,0,0,0.5)); }
+        .tulip.white { filter: grayscale(1) brightness(2.5) drop-shadow(0 5px 10px rgba(0,0,0,0.5)); }
+
+        .pixel { position: absolute; width: 6px; height: 6px; pointer-events: none; z-index: 20; }
+        .trail { pointer-events: none; position: absolute; width: 6px; height: 6px; border-radius: 50%; background: rgba(0, 210, 255, 0.8); box-shadow: 0 0 10px #00d2ff; animation: fadeOut 1s forwards; z-index: 9999; }
+        @keyframes fadeOut { to { opacity: 0; transform: scale(0); } }
+
+        .secret-modal, .dal-modal { position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0, 0, 0, 0.9); display: flex; justify-content: center; align-items: center; z-index: 200; opacity: 0; pointer-events: none; transition: opacity 1s; }
+        .secret-modal.visible, .dal-modal.visible { opacity: 1; pointer-events: auto; }
+        .secret-content { background: linear-gradient(135deg, #1a1a2e, #16213e); border: 2px solid #ffd700; padding: 40px; border-radius: 15px; text-align: center; box-shadow: 0 0 50px rgba(255, 215, 0, 0.5); transform: scale(0.5); transition: transform 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275); max-width: 90%; width: 350px; }
+        .secret-modal.visible .secret-content { transform: scale(1); }
+        .secret-title { color: #ffd700; font-size: 1.8rem; margin-bottom: 20px; text-shadow: 0 2px 0 #000; font-weight: bold; }
+        .secret-msg { color: #fff; font-size: 1rem; margin-bottom: 30px; line-height: 1.6; }
+        .secret-btn-container { display: flex; flex-direction: column; gap: 15px; }
+        .secret-btn { background: #ffd700; color: #000; border: none; padding: 12px 25px; font-size: 1rem; font-weight: bold; border-radius: 5px; cursor: var(--cursor-hover); transition: transform 0.2s, background 0.2s; width: 100%; }
+        .secret-btn:hover { transform: scale(1.05); }
+        .secret-btn.secondary { background: transparent; border: 2px solid #ffd700; color: #ffd700; }
+        .secret-btn.secondary:hover { background: rgba(255, 215, 0, 0.1); }
+        
+        .dal-modal { z-index: 5500; }
+        .dal-content { background: #37474f; border: 4px solid white; border-radius: 20px; padding: 20px; width: 90%; max-width: 400px; color: white; font-family: 'Varela Round', sans-serif; text-align: left; box-shadow: 0 10px 25px rgba(0,0,0,0.5); }
+        .dal-name { color: #00e5ff; font-weight: bold; margin-bottom: 10px; font-size: 1.1rem; }
+        .dal-btn { background: #00e5ff; color: #37474f; border: none; padding: 10px 20px; border-radius: 20px; font-weight: bold; cursor: pointer; margin-left: 10px; }
+
+        #game-screen { position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.8); z-index: 300; display: none; cursor: none; touch-action: none; }
+        #game-screen.active { display: block; }
+        #game-screen.ac-mode { background: rgba(40, 180, 255, 0.4); } 
+        
+        .player-ship { position: absolute; bottom: 30px; left: 0; width: 50px; height: 50px; font-size: 40px; text-align: center; line-height: 50px; transform: translateX(0); pointer-events: none; filter: drop-shadow(0 0 10px cyan); will-change: transform; z-index: 100; }
+        .game-item { position: absolute; font-size: 30px; top: -50px; }
+        
+        .game-ui { position: absolute; top: 20px; left: 20px; color: white; font-family: 'Courier New', monospace; font-size: 20px; font-weight: bold; pointer-events: none; }
+        .high-score { display: block; font-size: 14px; color: #ffd700; margin-top: 5px; }
+        .game-close { position: absolute; top: 20px; right: 20px; font-size: 30px; cursor: pointer; color: white; z-index: 310; }
+        
+        .ac-mode .game-ui { font-family: 'Varela Round', sans-serif; background: rgba(255,255,255,0.8); color: var(--ac-brown); padding: 5px 15px; border-radius: 20px; }
+        .ac-mode .high-score { color: var(--ac-teal); }
+
+        .game-over-modal { position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); background: rgba(0,0,0,0.9); border: 2px solid red; padding: 30px; border-radius: 10px; text-align: center; color: white; display: none; width: 80%; max-width: 300px; box-shadow: 0 10px 0 rgba(0,0,0,0.2); }
+        .game-over-modal.show { display: block; animation: popIn 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275); }
+        
+        #go-title { color: #ff4444; margin-top:0; }
+        .ac-mode .game-over-modal { background: var(--ac-cream); border: 4px dashed var(--ac-brown); color: var(--ac-brown); font-family: 'Varela Round', sans-serif; }
+        .ac-mode #go-title { color: var(--ac-green); }
+        
+        .ac-btn { background: var(--ac-blue); color: white; border: none; padding: 12px 20px; border-radius: 50px; font-size: 1rem; font-weight: bold; cursor: pointer; margin: 5px; transition: transform 0.1s; box-shadow: 0 4px 0 #1565C0; font-family: 'Varela Round', sans-serif; }
+        .ac-btn:active { transform: translateY(4px); box-shadow: 0 0 0; }
+        .ac-btn.secondary { background: var(--ac-yellow); color: var(--ac-brown); box-shadow: 0 4px 0 #FFA000; }
+
+        #countdown { position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); font-size: 5rem; color: #fff; font-weight: bold; text-shadow: 0 0 20px #00d2ff; display: none; z-index: 400; pointer-events: none; font-family: 'Segoe UI', sans-serif; }
+        .floating-text { position: absolute; color: #ffd700; font-weight: bold; font-size: 1.5rem; pointer-events: none; animation: floatUp 0.8s forwards; z-index: 310; text-shadow: 1px 1px 0 #000; }
+        @keyframes floatUp { to { transform: translateY(-50px); opacity: 0; } }
+
+        /* --- ACTUALIZACIÓN: ESTRELLAS FUGAZ ULTRA BONITAS --- */
+        .special-shooting-star {
+            position: fixed;
+            width: 8px;
+            height: 8px;
+            background: #fff;
+            border-radius: 50%;
+            box-shadow: 0 0 30px 6px #ffd700, 0 0 60px 10px #fff;
+            z-index: 1000;
+            pointer-events: none;
+            display: flex;
+            align-items: center;
+        }
+        /* Estela de la estrella */
+        .special-shooting-star::before {
+            content: '';
+            position: absolute;
+            right: 2px;
+            width: 250px;
+            height: 3px;
+            background: linear-gradient(to left, #ffd700, rgba(255, 215, 0, 0.5), transparent);
+            border-radius: 100% 0 0 100%;
+        }
+        /* Partículas de rastro (polvo estelar) */
+        .star-particle {
+            position: absolute;
+            width: 3px;
+            height: 3px;
+            background: #fff;
+            border-radius: 50%;
+            box-shadow: 0 0 10px #ffd700;
+            pointer-events: none;
+            z-index: 999;
+        }
+        .special-star-msg {
+            color: #ffd700;
+            font-family: 'Dancing Script', cursive; /* Fuente elegante */
+            font-weight: bold;
+            font-size: 2rem;
+            position: absolute;
+            left: 30px;
+            white-space: nowrap;
+            text-shadow: 0 0 15px rgba(255, 215, 0, 0.9), 2px 2px 4px #000;
+            opacity: 0;
+            animation: fadeInOutMsg 6s forwards;
+        }
+        @keyframes fadeInOutMsg {
+            0%, 100% { opacity: 0; transform: translateY(10px); }
+            15%, 85% { opacity: 1; transform: translateY(0); }
+        }
+    </style>
+</head>
+<body>
+
+    <div id="loader">
+        <div class="spinner"></div>
+        <div class="loader-content">
+            <div class="loading-text" id="loading-text">Cargando Mundo...</div>
+            <div class="progress-bar-container">
+                <div class="progress-bar" id="progress-bar"></div>
+            </div>
+        </div>
+    </div>
+
+    <div class="music-notification" id="music-notif">
+        <span class="music-icon-anim">🎵</span>
+        <div>
+            <div style="font-size:0.7rem; color:#00d2ff;">NOW PLAYING</div>
+            <div style="font-weight:bold;">Animal Crossing - 2AM</div>
+        </div>
+    </div>
+
+    <button id="theme-btn" onclick="toggleThemeMenu()">🎨</button>
+
+    <div id="theme-menu" class="hidden">
+        <div class="theme-option" onclick="setTheme('animal-crossing')">🍃 Animal Crossing</div>
+        <div class="theme-option" onclick="setTheme('mario')">🍄 Mario Bros</div>
+        <div class="theme-option" onclick="setTheme('toad')">🔴 Toad</div>
+        <div class="theme-option" onclick="setTheme('harry-potter')">⚡ Harry Potter</div>
+        <div class="theme-option" onclick="setTheme('default')">🌌 Espacio (Original)</div>
+    </div>
+
+    <div class="welcome-modal" id="welcome-modal">
+        <div class="welcome-content">
+            <div class="welcome-title">Bienvenida al Universo 🌎</div>
+            <div class="welcome-text">
+                <p>Gracias por ingresar a este pequeño mundo que he desarrollado para ti.</p>
+                <p>DATO CIENTIFICO: Existe un fenómeno llamado <b>"Entrelazamiento Cuántico"</b>: cuando dos partículas se conectan de tal forma que lo que le pase a una, la otra responde al instante.</p>
+                <p>Dicen que estamos hechos de polvo de estrellas, así que no dudes en tener curiosidad por lo que hay dentro de esta galaxia... (Hay mensajes ocultos en algunas estrellas brillantes).</p>
+                
+                <div class="hint-box">
+                    <strong>💡 Pista Easter Egg (Secreto):</strong><br>
+                    - PC: Usa las flechas ↑ ↑ ↓ ↓ ← → ← → (Encuentra dos palabras de tu teclado)<br>
+                    - Móvil: La respuesta siempre la tendras en tu patpat 🎵
+                </div>
+            </div>
+            <button class="start-btn" onclick="closeWelcome()">EXPLORAR GALAXIA 🚀</button>
+        </div>
+    </div>
+
+    <div id="galaxy-click-overlay" onclick="revealCard()" style="display: none;"></div>
+
+    <div class="galaxy-container" id="galaxy-bg">
+        <div class="galaxy-rotator">
+            <div class="galaxy-arms"></div>
+            <div class="galaxy-arms-2"></div>
+            <div class="galaxy-core"></div>
+            <div class="ac-planet" id="ac-planet" onclick="openDalModal(event)"></div>
+        </div>
+    </div>
+    
+    <div id="star-container"></div>
+    <div class="secret-star-container" id="secret-stars"></div>
+    <div class="shooting-star"></div>
+
+    <div class="music-btn" onclick="toggleMusic()">🎵</div>
+    
+    <audio id="bg-music" loop><source src="musica.mp3" type="audio/mpeg"></audio>
+    <audio id="success-sound"><source src="https://assets.mixkit.co/active_storage/sfx/2000/2000-preview.mp3" type="audio/mpeg"></audio>
+    <audio id="collect-sound"><source src="https://assets.mixkit.co/active_storage/sfx/2013/2013-preview.mp3" type="audio/mpeg"></audio>
+    <audio id="crash-sound"><source src="https://assets.mixkit.co/active_storage/sfx/2018/2018-preview.mp3" type="audio/mpeg"></audio>
+
+    <div class="secret-modal" id="secret-modal">
+        <div class="secret-content">
+            <div class="secret-title">🏆 LEVEL 1 UNLOCKED</div>
+            <p class="secret-msg">
+                ¡Encontraste el código secreto!<br>
+                Solo una verdadera gamer llegaría aquí.
+            </p>
+            <div class="secret-btn-container">
+                <button class="secret-btn" onclick="startGame('retro')">JUGAR NIVEL 1 🚀</button>
+                <button class="secret-btn secondary" onclick="closeSecret()">CANCELAR</button>
+            </div>
+        </div>
+    </div>
+
+    <div class="secret-modal" id="unlock-modal">
+        <div class="unlock-content">
+            <div class="secret-title">✨ ¡SEÑAL DETECTADA! ✨</div>
+            <p class="secret-msg">
+                Tus habilidades de piloto han revelado una nueva coordenada.<br>
+                Un <b>Planeta Rojo</b> ha aparecido en la órbita.<br>
+                ¡Búscalo y aterriza en él!
+            </p>
+            <button class="secret-btn" onclick="closeUnlockModal()">VER MAPA GALÁCTICO 🌌</button>
+        </div>
+    </div>
+
+    <div class="dal-modal" id="dal-modal">
+        <div class="dal-content">
+            <div class="dal-name">🦤 Rafa (DAL):</div>
+            <div class="dal-text">
+                ¡Recibido, cambio! Veo que quieres aterrizar en la <b>Isla Secreta</b>.<br><br>
+                Las condiciones atmosféricas son... ¡excelentes para volar! ¿Iniciamos el descenso?
+            </div>
+            <div style="display: flex; justify-content: flex-end; gap: 10px; margin-top:15px;">
+                <button class="dal-btn" onclick="startGame('ac')">¡Vámonos!</button>
+                <button class="dal-btn" style="background:#cfd8dc;" onclick="closeDalModal()">Esperar</button>
+            </div>
+        </div>
+    </div>
+
+    <div id="game-screen">
+        <div class="game-ui">
+            <span id="ui-label">SCORE:</span> <span id="score">0</span>
+            <span class="high-score">BEST: <span id="best-score">0</span></span>
+        </div>
+        
+        <div id="countdown">3</div>
+
+        <div class="game-close" onclick="stopGame()">✖</div>
+        <div class="player-ship" id="player">🚀</div>
+        
+        <div class="game-over-modal" id="game-over">
+            <h2 id="go-title" style="color: #ff4444; margin-top:0;">GAME OVER</h2>
+            <p>Score: <span id="final-score">0</span></p>
+
+            <p id="new-record-msg" style="color: #ffd700; display:none; font-weight:bold;">✨ ¡NUEVO RÉCORD! ✨</p>
+            
+            <button class="secret-btn secondary" onclick="stopGame()" style="margin-top: 10px;">SALIR</button>
+        </div>
+    </div>
+
+    <div class="valentine-card" id="main-card" onclick="handleInteraction()">
+        <div class="envelope"></div>
+        <div class="card">
+            <h2 class="title" id="title-text"></h2>
+            <p class="message" id="message-text"></p>
+            
+            <button class="action-btn" id="wa-btn" onclick="triggerTulips(event);">
+                DESBLOQUEAR REGALO 🌷
+            </button>
+            
+            <div class="heart-icon">👾 ❤</div>
+        </div>
+        <div class="instruction" id="instruction-text">Toca para abrir</div>
+    </div>
+
+    <script>
+        // VARIABLES GLOBALES
+        let currentGameMode = 'retro'; 
+        let isPlanetUnlocked = false;
+        let pendingPlanetUnlock = false; 
+
+        window.countdownTimer = null;
+        window.startTimeout = null;
+        let gameAnimationFrame; 
+        let spawnInterval;
+        let score = 0; 
+        let isGameRunning = false;
+        
+        let targetX = window.innerWidth / 2; 
+        let currentX = window.innerWidth / 2; 
+        
+        const player = document.getElementById('player');
+        const gameScreen = document.getElementById('game-screen');
+        const scoreDisplay = document.getElementById('score');
+        const bestScoreDisplay = document.getElementById('best-score');
+        const gameOverModal = document.getElementById('game-over');
+        const collectSound = document.getElementById('collect-sound');
+        const crashSound = document.getElementById('crash-sound');
+        const countdownEl = document.getElementById('countdown');
+
+        let highScore = localStorage.getItem('cosmicHighScore') || 0;
+        bestScoreDisplay.innerText = highScore;
+
+        // --- FUNCION CLAVE: MATAR ABSOLUTAMENTE TODO PARA EMPEZAR DE CERO ---
+        function hardReset() {
+            if (window.countdownTimer) clearInterval(window.countdownTimer);
+            if (window.startTimeout) clearTimeout(window.startTimeout);
+            clearInterval(spawnInterval);
+            cancelAnimationFrame(gameAnimationFrame);
+            
+            document.querySelectorAll('.game-item').forEach(item => item.remove());
+            document.querySelectorAll('.floating-text').forEach(item => item.remove());
+            
+            score = 0;
+            scoreDisplay.innerText = "0";
+            isGameRunning = false;
+            
+            targetX = window.innerWidth / 2;
+            currentX = window.innerWidth / 2;
+            if(player) player.style.transform = `translateX(${(window.innerWidth / 2) - 25}px)`; 
+        }
+
+        // --- FUNCION DE ESCRITURA FLUIDA OPTIMIZADA ---
+        function typeWriter(txt, el, cb) {
+            let i = 0;
+            // Aseguramos que el elemento esté limpio antes de empezar
+            el.innerHTML = "";
+            
+            function type() {
+                if (i < txt.length) {
+                    // Si encontramos un tag HTML, lo procesamos completo de una sola vez
+                    if (txt.charAt(i) === '<') {
+                        let end = txt.indexOf('>', i);
+                        if (end !== -1) {
+                            el.innerHTML += txt.substring(i, end + 1);
+                            i = end + 1;
+                            // Llamamos recursivamente sin delay para que el tag sea instantáneo
+                            type();
+                            return;
+                        }
+                    }
+                    // Si es texto normal, lo añadimos y esperamos
+                    el.innerHTML += txt.charAt(i);
+                    i++;
+                    setTimeout(type, 20); // 40ms es un ritmo fluido para lectura
+                } else {
+                    if (cb) cb();
+                }
+            }
+            type();
+        }
+
+        // --- FUNCIÓN PARA LOS TULIPANES Y LA ESTRELLA FUGAZ ESPECIAL ---
+        function createEnhancedStar(msgText, startY, endY, delay) {
+            setTimeout(() => {
+                const star = document.createElement('div');
+                star.className = 'special-shooting-star';
+                star.style.top = startY + '%';
+                
+                const msg = document.createElement('div');
+                msg.className = 'special-star-msg';
+                msg.innerText = msgText;
+                star.appendChild(msg);
+                document.body.appendChild(star);
+
+                // Efecto de rastro de partículas
+                const particleInterval = setInterval(() => {
+                    const rect = star.getBoundingClientRect();
+                    if (rect.left < -50 || rect.left > window.innerWidth + 50) return;
+                    
+                    const p = document.createElement('div');
+                    p.className = 'star-particle';
+                    p.style.left = rect.left + 'px';
+                    p.style.top = rect.top + 'px';
+                    document.body.appendChild(p);
+                    
+                    // Animar partícula
+                    p.animate([
+                        { transform: 'scale(2) translate(0,0)', opacity: 0.8 },
+                        { transform: `scale(1) translate(${(Math.random()-0.5)*20}px, ${(Math.random()-0.5)*20}px)`, opacity: 0 }
+                    ], { duration: 1000 }).onfinish = () => p.remove();
+                }, 50);
+
+                const starAnim = star.animate([
+                    { left: '-300px', top: startY + '%' },
+                    { left: '110vw', top: endY + '%' }
+                ], {
+                    duration: 6000, // 8 segundos para leer bien
+                    easing: 'linear'
+                });
+
+                starAnim.onfinish = () => {
+                    clearInterval(particleInterval);
+                    star.remove();
+                };
+            }, delay);
+        }
+
+        function triggerTulips(event) {
+            event.stopPropagation(); 
+            event.preventDefault(); 
+            
+            if(document.getElementById('tulip-garden')) return;
+
+            const garden = document.createElement('div');
+            garden.id = 'tulip-garden';
+            garden.className = 'tulip-garden';
+            document.body.appendChild(garden);
+
+            const colors = ['red', 'white', 'yellow'];
+            
+            for(let i = 0; i < 30; i++) {
+                const tulip = document.createElement('div');
+                const color = colors[Math.floor(Math.random() * colors.length)];
+                tulip.className = `tulip ${color}`;
+                tulip.innerText = '🌷';
+                
+                const left = Math.random() * 100; 
+                const delay = Math.random() * 0.8;
+                const scale = Math.random() * 0.5 + 0.8; 
+                const rot = (Math.random() * 40) - 20;
+
+                tulip.style.left = `${left}vw`;
+                tulip.style.setProperty('--scale', scale);
+                tulip.style.setProperty('--rot', `${rot}deg`);
+                tulip.style.animationDelay = `${delay}s`;
+                
+                garden.appendChild(tulip);
+            }
+            
+            // Lanzar las dos estrellas con retraso y trayectorias distintas
+            createEnhancedStar("¡Te mereces todo lo bonito de este mundo ✨💜", 15, 30, 500);
+            createEnhancedStar("Eres una gran persona 🎮🌷", 40, 55, 2500);
+            createEnhancedStar("Pide un deseo!🌷", 20, 35, 1500);
+            
+            if(collectSound) { collectSound.currentTime = 0; collectSound.play().catch(e=>{}); }
+        }
+
+        // --- 0. LOADING SCREEN ---
+        window.addEventListener('load', () => {
+            const loader = document.getElementById('loader');
+            const bar = document.getElementById('progress-bar');
+            let width = 0;
+            const interval = setInterval(() => {
+                width += Math.random() * 10;
+                if (width >= 100) {
+                    width = 100; clearInterval(interval);
+                    setTimeout(() => { loader.style.opacity = '0'; setTimeout(() => { loader.style.display = 'none'; document.getElementById('welcome-modal').classList.add('visible'); }, 1000); }, 500);
+                }
+                bar.style.width = width + '%';
+            }, 200);
+        });
+
+        // --- 1. LÓGICA DE REVELACIÓN (CARTA OCULTA) ---
+        function closeWelcome() {
+            document.getElementById('welcome-modal').classList.remove('visible');
+            document.getElementById('galaxy-click-overlay').style.display = 'block';
+            spawnSecretStars();
+            const audio = document.getElementById('bg-music');
+            const musicBtn = document.querySelector('.music-btn');
+            audio.volume = 0.5;
+            audio.play().then(() => {
+                musicBtn.innerText = "🔊"; musicBtn.classList.add('playing');
+                document.getElementById('music-notif').classList.add('show');
+                setTimeout(() => document.getElementById('music-notif').classList.remove('show'), 4000);
+            }).catch(e => console.log("Audio waiting"));
+        }
+
+        function revealCard() {
+            document.getElementById('galaxy-click-overlay').style.display = 'none';
+            document.querySelector('.valentine-card').classList.add('reveal');
+            collectSound.currentTime = 0; collectSound.volume = 0.3; collectSound.play().catch(e=>{});
+        }
+
+        // --- TEMAS ---
+        function toggleThemeMenu() {
+            const menu = document.getElementById('theme-menu');
+            menu.classList.toggle('hidden');
+        }
+
+        function setTheme(themeName) {
+            document.body.classList.remove('animal-crossing', 'mario', 'toad', 'harry-potter', 'themed');
+            if (themeName !== 'default') {
+                document.body.classList.add(themeName);
+                document.body.classList.add('themed'); 
+            }
+            toggleThemeMenu();
+        }
+
+        // --- 1.5 CURSOR TRAIL & PARALLAX ---
+        const galaxyContainer = document.getElementById('galaxy-bg');
+        document.addEventListener('mousemove', function(e) { 
+            createTrail(e.clientX, e.clientY);
+            let x = (window.innerWidth - e.pageX * 2) / 90;
+            let y = (window.innerHeight - e.pageY * 2) / 90;
+            galaxyContainer.style.transform = `translate(calc(-50% + ${x}px), calc(-50% + ${y}px)) rotateX(60deg)`;
+        });
+        document.addEventListener('touchmove', function(e) { createTrail(e.touches[0].clientX, e.touches[0].clientY); });
+
+        function createTrail(x, y) {
+            const trail = document.createElement('div'); trail.className = 'trail';
+            trail.style.left = x + 'px'; trail.style.top = y + 'px';
+            document.body.appendChild(trail); setTimeout(() => trail.remove(), 1000);
+        }
+
+        // --- 2. MÚSICA & NOTIFICACIÓN ---
+        const audio = document.getElementById('bg-music');
+        const successSound = document.getElementById('success-sound');
+        const musicBtn = document.querySelector('.music-btn');
+        const musicNotif = document.getElementById('music-notif');
+        audio.volume = 0.4; successSound.volume = 0.6;
+        
+        function toggleMusic() {
+            if (audio.paused) { 
+                audio.play(); 
+                musicBtn.innerText = "🔊"; musicBtn.classList.add('playing'); 
+                musicNotif.classList.add('show');
+                setTimeout(() => musicNotif.classList.remove('show'), 4000);
+            }
+            else { audio.pause(); musicBtn.innerText = "🎵"; musicBtn.classList.remove('playing'); }
+        }
+
+        // --- 3. GENERADOR DE ESTRELLAS Y SECRETOS ---
+        const container = document.getElementById('star-container');
+        const starCount = 150; const stars = [];
+        for (let i = 0; i < starCount; i++) {
+            const star = document.createElement('div'); star.className = 'star';
+            const size = Math.random() * 2 + 1 + 'px';
+            star.style.width = size; star.style.height = size;
+            star.style.top = Math.random() * 100 + '%'; star.style.left = Math.random() * 100 + '%';
+            star.style.setProperty('--duration', Math.random() * 3 + 2 + 's');
+            container.appendChild(star); stars.push(star);
+        }
+        const shootingStar = document.querySelector('.shooting-star');
+        function resetShootingStar() {
+            if(!shootingStar) return;
+            shootingStar.style.top = Math.random() * 30 + '%'; shootingStar.style.left = Math.random() * 100 + '%';
+            const newStar = shootingStar.cloneNode(true); shootingStar.parentNode.replaceChild(newStar, shootingStar);
+        }
+        setInterval(resetShootingStar, 6000);
+
+        function spawnSecretStars() {
+            const secretContainer = document.getElementById('secret-stars');
+            const messages = ["Eres única ✨", "Mi Duo Fav 🎮", "Te quiero 💜", "GALAXIA 🚀", "Best Player 🏆", "Melina estuvo aqui XD"];
+            messages.forEach(msg => {
+                const sStar = document.createElement('div'); sStar.className = 'secret-star';
+                sStar.style.left = (Math.random() * 80 + 10) + '%'; sStar.style.top = (Math.random() * 80 + 10) + '%';
+                const tooltip = document.createElement('div'); tooltip.className = 'star-tooltip'; tooltip.innerText = msg;
+                sStar.appendChild(tooltip);
+                sStar.addEventListener('click', (e) => {
+                    e.stopPropagation(); tooltip.classList.add('show');
+                    collectSound.currentTime = 0; collectSound.play().catch(e=>{});
+                    setTimeout(() => tooltip.classList.remove('show'), 2000);
+                });
+                secretContainer.appendChild(sStar);
+            });
+        }
+
+        // --- 4. LÓGICA CARTA (DINÁMICA) ---
+        const dialogs = [
+            { title: "Hola! 🎮", message: "Melyy! Espero que te guste esto que he desarrollado para ti." },
+            { title: "Bromita xD 🎮 *Risa Malvada de Melina*", message: "Y si no soporta, no te creas :p jajaja. (espero te guste la tematica)" },
+            { title: "Un dato extra... 👾", message: "Aparte de esta carta que estas viendo, por ahí hay un truco para desbloquear unos minijuegos." },
+            { title: "*Risa Malvada de Melina* XD🎮", message: "(te aparecieron pistas al incio)." },
+            { title: "🎮", message: "Lo hice así para que no nada mas sea una carta fija. Ademas es entretenido y la experiencia esta chida. (Creo xd) *Emocion de Risa de AC* XD" },
+            { title: "🎮", message: "Puedes cambiar el fondo si gustas, lo he personalizado para que cambie :)." },
+            { title: "*Carita feliz de pascual*🎮", message: "Que tengas un 14 bonito y te mando un fuerte abrazo a distancia." }, 
+            { title: "Oh..Cierto, Antes de irme 🎮", message: "Aunque manqueemos los dos :p jaja.<br><b>Gracias por ser mi mejor dúo. Te quiero ✨</b>" }
+        ];
+
+        let currentDialog = 0;
+        let isTyping = false;
+        const cardElement = document.querySelector('.valentine-card');
+        const instructionText = document.getElementById('instruction-text');
+        const titleElement = document.getElementById('title-text');
+        const messageElement = document.getElementById('message-text');
+        const waBtn = document.getElementById('wa-btn');
+
+        function handleInteraction() {
+            if (isTyping) return;
+            if (isGameRunning) return;
+            if (document.getElementById('welcome-modal').classList.contains('visible')) return;
+
+            if (!cardElement.classList.contains('reveal')) return; 
+
+            if (!cardElement.classList.contains('open')) {
+                cardElement.classList.add('open');
+                createPixelExplosion();
+                instructionText.style.opacity = "0";
+                
+                if(audio.paused) playMusic();
+                
+                currentDialog = 0;
+                showDialog(0);
+                return;
+            }
+
+            if (currentDialog < dialogs.length - 1) {
+                currentDialog++;
+                showDialog(currentDialog);
+            } else {
+                cardElement.classList.remove('open');
+                instructionText.innerText = "Toca para abrir";
+                waBtn.style.display = "none";
+                currentDialog = 0; 
+                
+                const garden = document.getElementById('tulip-garden');
+                if(garden) garden.remove();
+            }
+        }
+
+        function showDialog(index) {
+            isTyping = true;
+            instructionText.style.opacity = "0";
+            titleElement.innerHTML = "";
+            messageElement.innerHTML = "";
+
+            typeWriter(dialogs[index].title, titleElement, () => {
+                typeWriter(dialogs[index].message, messageElement, () => {
+                    isTyping = false;
+                    if (index === dialogs.length - 1) {
+                        instructionText.innerText = "Toca para cerrar ✖";
+                        waBtn.style.display = "inline-block";
+                    } else {
+                        instructionText.innerText = "Toca para continuar ▶";
+                    }
+                    instructionText.style.opacity = "1";
+                });
+            });
+        }
+
+        function createPixelExplosion() {
+            const colors = ['#ff0000', '#ff69b4', '#ffff00', '#00ff00', '#00ffff', '#ffffff'];
+            const rect = cardElement.getBoundingClientRect(); const centerX = rect.left + rect.width / 2; const centerY = rect.top + rect.height / 2;
+            for (let i = 0; i < 30; i++) {
+                const pixel = document.createElement('div'); pixel.className = 'pixel';
+                pixel.style.backgroundColor = colors[Math.floor(Math.random() * colors.length)];
+                pixel.style.left = centerX + 'px'; pixel.style.top = centerY + 'px'; document.body.appendChild(pixel);
+                const angle = Math.random() * Math.PI * 2; const velocity = Math.random() * 80 + 40; const tx = Math.cos(angle) * velocity; const ty = Math.sin(angle) * velocity - 80;
+                const animation = pixel.animate([ { transform: 'translate(0, 0) scale(1)', opacity: 1 }, { transform: `translate(${tx}px, ${ty}px) scale(0)`, opacity: 0 } ], { duration: 800 + Math.random() * 400, easing: 'cubic-bezier(0, .9, .57, 1)' });
+                animation.onfinish = () => pixel.remove();
+            }
+        }
+
+        // --- 5. EASTER EGG (ACTIVACIÓN NIVEL 1) ---
+        let mobileTapCount = 0;
+        let mobileTapTimer;
+
+        document.addEventListener('click', (e) => {
+            if (isGameRunning) return;
+            if (e.target.closest('.valentine-card') || e.target.closest('button') || e.target.closest('.ac-planet') || e.target.closest('#theme-btn') || e.target.closest('#theme-menu')) return;
+            
+            mobileTapCount++;
+            clearTimeout(mobileTapTimer);
+            mobileTapTimer = setTimeout(() => { mobileTapCount = 0; }, 800); 
+            if (mobileTapCount === 5) {
+                triggerWarpMode();
+                mobileTapCount = 0;
+            }
+        });
+
+        const konamiCode = ['ArrowUp', 'ArrowUp', 'ArrowDown', 'ArrowDown', 'ArrowLeft', 'ArrowRight', 'ArrowLeft', 'ArrowRight', 'b', 'a'];
+        let konamiIndex = 0;
+        document.addEventListener('keydown', (e) => {
+            if (isGameRunning) return;
+            if (e.key === konamiCode[konamiIndex] || e.key.toLowerCase() === konamiCode[konamiIndex]) {
+                konamiIndex++; if (konamiIndex === konamiCode.length) { triggerWarpMode(); konamiIndex = 0; }
+            } else { konamiIndex = 0; }
+        });
+
+        function triggerWarpMode() {
+            closeWelcome(); 
+            if (cardElement.classList.contains('open')) cardElement.classList.remove('open');
+            if (!cardElement.classList.contains('reveal')) revealCard();
+            
+            successSound.play();
+            const galaxy = document.querySelector('.galaxy-container'); galaxy.classList.add('warp');
+            stars.forEach(star => star.classList.add('warp'));
+            document.body.classList.add('shake');
+            
+            const secretContainer = document.getElementById('secret-stars');
+            const messages = ["SYSTEM: UNLOCKED", "HACKING...", "ACCESS GRANTED"];
+            messages.forEach(msg => {
+                const sStar = document.createElement('div'); 
+                sStar.className = 'secret-star glitch';
+                sStar.style.left = (Math.random() * 80 + 10) + '%'; 
+                sStar.style.top = (Math.random() * 80 + 10) + '%';
+                const tooltip = document.createElement('div'); tooltip.className = 'star-tooltip'; tooltip.innerText = msg;
+                sStar.appendChild(tooltip);
+                secretContainer.appendChild(sStar);
+            });
+            
+            setTimeout(() => { document.getElementById('secret-modal').classList.add('visible'); document.body.classList.remove('shake'); }, 2000);
+        }
+
+        function closeSecret() {
+            document.getElementById('secret-modal').classList.remove('visible');
+            const galaxy = document.querySelector('.galaxy-container'); galaxy.classList.remove('warp');
+            stars.forEach(star => star.classList.remove('warp'));
+        }
+
+        function openDalModal(e) {
+            e.stopPropagation();
+            document.getElementById('dal-modal').classList.add('visible');
+            successSound.play();
+        }
+        function closeDalModal() { document.getElementById('dal-modal').classList.remove('visible'); }
+        function closeUnlockModal() { document.getElementById('unlock-modal').classList.remove('visible'); }
+
+        // --- 6. MINIJUEGO UNIFICADO Y ANTI LAG ---
+        const updateInput = (x) => { targetX = x; };
+        document.addEventListener('mousemove', (e) => { if(isGameRunning) updateInput(e.clientX); });
+        document.addEventListener('touchmove', (e) => { 
+            if(isGameRunning) { e.preventDefault(); updateInput(e.touches[0].clientX); }
+        }, { passive: false });
+
+        function showFloatingText(x, y) {
+            const ft = document.createElement('div');
+            ft.className = 'floating-text';
+            ft.innerText = "+10";
+            ft.style.left = x + 'px'; ft.style.top = y + 'px';
+            gameScreen.appendChild(ft);
+            setTimeout(() => ft.remove(), 800);
+        }
+
+        function startGame(mode) {
+            hardReset(); // MATAMOS EL LAG ANTES DE EMPEZAR
+            
+            currentGameMode = mode; 
+            
+            document.getElementById('secret-modal').classList.remove('visible');
+            closeDalModal();
+            closeSecret(); 
+
+            document.querySelector('.valentine-card').style.opacity = '0';
+            document.getElementById('instruction-text').style.opacity = '0';
+            
+            gameScreen.classList.remove('ac-mode');
+            if (mode === 'ac') {
+                gameScreen.classList.add('ac-mode');
+                player.innerText = '✈️';
+                document.getElementById('go-title').innerText = "🍃 ¡Misión Fallida! 🍃";
+            } else {
+                player.innerText = '🚀';
+                document.getElementById('go-title').innerText = "GAME OVER";
+            }
+
+            gameScreen.classList.add('active'); 
+            gameOverModal.classList.remove('show');
+            // document.getElementById('unlock-message').style.display = 'none'; // Elemento removido para evitar error
+            
+            targetX = window.innerWidth / 2;
+            currentX = targetX;
+            
+            let count = 3;
+            countdownEl.style.display = 'block';
+            countdownEl.innerText = count;
+            
+            // Asignar el timer a la variable global para poder matarlo
+            window.countdownTimer = setInterval(() => {
+                count--;
+                if(count > 0) { countdownEl.innerText = count; } 
+                else {
+                    clearInterval(window.countdownTimer);
+                    countdownEl.innerText = "GO!";
+                    window.startTimeout = setTimeout(() => {
+                        countdownEl.style.display = 'none';
+                        startGameplay(); 
+                    }, 500);
+                }
+            }, 1000);
+        }
+
+        function startGameplay() {
+            clearInterval(spawnInterval); 
+            cancelAnimationFrame(gameAnimationFrame); 
+
+            score = 0; scoreDisplay.innerText = score; isGameRunning = true;
+            spawnInterval = setInterval(spawnItem, 500); 
+            gameAnimationFrame = requestAnimationFrame(gameLoop);
+        }
+
+        function gameLoop() {
+            if (!isGameRunning) return;
+            currentX += (targetX - currentX) * 0.2; 
+            if (currentX < 25) currentX = 25;
+            if (currentX > window.innerWidth - 25) currentX = window.innerWidth - 25;
+            player.style.transform = `translateX(${currentX - 25}px)`; 
+            checkCollisions();
+            gameAnimationFrame = requestAnimationFrame(gameLoop);
+        }
+
+        function checkCollisions() {
+            const playerRect = player.getBoundingClientRect();
+            const hitBox = { top: playerRect.top + 10, bottom: playerRect.bottom - 10, left: playerRect.left + 10, right: playerRect.right - 10 };
+
+            document.querySelectorAll('.game-item').forEach(item => {
+                const itemRect = item.getBoundingClientRect();
+                if (itemRect.bottom >= hitBox.top && itemRect.right >= hitBox.left && itemRect.left <= hitBox.right && itemRect.top <= hitBox.bottom) {
+                    if (item.dataset.type === 'good') {
+                        score += 10; scoreDisplay.innerText = score;
+                        // El sonido ya no causará lag al reiniciar porque todo estará limpio
+                        const cloneSound = collectSound.cloneNode(); cloneSound.volume = 0.4; cloneSound.play().catch(e=>{});
+                        if (navigator.vibrate) navigator.vibrate(5); 
+                        showFloatingText(itemRect.left, itemRect.top);
+                        item.remove();
+                    } else { 
+                        endGame(); 
+                    }
+                }
+            });
+        }
+
+        function spawnItem() {
+            if (!isGameRunning) return;
+            const item = document.createElement('div'); item.className = 'game-item';
+            const isGood = Math.random() > 0.2;
+            
+            if (currentGameMode === 'ac') {
+                item.innerText = isGood ? ['💰', '🎁', '🍑'][Math.floor(Math.random()*3)] : ['🐝', '🕷️'][Math.floor(Math.random()*2)];
+            } else {
+                item.innerText = isGood ? ['❤', '💜', '⭐', '🍃'][Math.floor(Math.random()*4)] : ['☄️', '🪨'][Math.floor(Math.random()*2)];
+            }
+            
+            item.dataset.type = isGood ? 'good' : 'bad';
+            item.style.left = Math.random() * (window.innerWidth - 40) + 'px';
+            gameScreen.appendChild(item);
+            
+            let top = -50; 
+            
+            // --- AJUSTE DE VELOCIDAD NIVEL 2 ---
+            // Si es modo AC, empezamos con un mínimo de 6 de velocidad en lugar de 3
+            let baseSpeed = (currentGameMode === 'ac') ? 9 : 3;
+            const speed = (Math.random() * 3 + baseSpeed) + (score / 40); 
+
+            function fall() {
+                if (!isGameRunning) { item.remove(); return; }
+                top += speed; item.style.top = top + 'px';
+                if (top > window.innerHeight) { item.remove(); } else { requestAnimationFrame(fall); }
+            }
+            requestAnimationFrame(fall);
+        }
+        
+        function endGame() {
+            isGameRunning = false; 
+            cancelAnimationFrame(gameAnimationFrame); 
+            clearInterval(spawnInterval); 
+            if (window.countdownTimer) clearInterval(window.countdownTimer);
+            if (window.startTimeout) clearTimeout(window.startTimeout);
+
+            crashSound.play().catch(e=>{});
+            if (navigator.vibrate) navigator.vibrate(400); 
+            
+            const newRecordMsg = document.getElementById('new-record-msg');
+            
+            // LA LOGICA DEL PLANETA SE PREPARA PARA SALIR (Y ESTA VEZ SE OCULTA DEL GAME OVER)
+            if (currentGameMode === 'retro' && !isPlanetUnlocked) {
+                pendingPlanetUnlock = true;
+            }
+
+            if (score > highScore) {
+                highScore = score; localStorage.setItem('cosmicHighScore', highScore);
+                bestScoreDisplay.innerText = highScore; newRecordMsg.style.display = 'block';
+            } else { newRecordMsg.style.display = 'none'; }
+            
+            document.getElementById('final-score').innerText = score;
+            gameOverModal.classList.add('show');
+            document.querySelectorAll('.game-item').forEach(item => item.remove());
+        }
+
+        // RESET FUERTE AL DARLE SALIR (SE CIERRA EL JUEGO)
+        function stopGame() {
+            hardReset();
+            
+            gameScreen.classList.remove('active');
+            gameOverModal.classList.remove('show');
+            
+            document.querySelector('.valentine-card').style.opacity = '1';
+            document.getElementById('instruction-text').style.opacity = '1';
+
+            // AL SALIR MUESTRA EL PLANETA SI LO DESBLOQUEÓ
+            if (pendingPlanetUnlock) {
+                isPlanetUnlocked = true;
+                pendingPlanetUnlock = false;
+                document.getElementById('ac-planet').classList.add('unlocked');
+                setTimeout(() => document.getElementById('unlock-modal').classList.add('visible'), 500);
+            }
+        }
+        
+        let originalTitle = document.title;
+        window.addEventListener('blur', () => { document.title = "¡No te vayas! 🥺"; });
+        window.addEventListener('focus', () => { document.title = originalTitle; });
+    </script>
+</body>
+</html>
